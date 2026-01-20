@@ -1,0 +1,58 @@
+# --- Visual Studio - Foldery tymczasowe i ustawienia ---
+.vs/
+*.user
+*.suo
+*.cache
+*.opy
+*.db
+*.opdb
+
+# --- Foldery kompilacji (gdzie ląduje "ciasto") ---
+# Blokuje foldery bin i obj we wszystkich podkatalogach
+[Bb]in/
+[Oo]bj/
+
+# --- Foldery wyjściowe C++ i Asemblera ---
+# Blokuje foldery z wynikami kompilacji natywnej
+x64/
+x86/
+Debug/
+Release/
+
+# --- Pliki tymczasowe i wyniki linkowania ---
+*.pdb
+*.ipdb
+*.iobj
+*.ilk
+*.exp
+*.lib
+*.tlog
+*.log
+*.idb
+*.pch
+*.aps
+*.tmp
+
+# --- Specyficzne dla .NET / NuGet ---
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.assets.json
+
+# --- Inne śmieci systemowe ---
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# --- Upewniamy się, że ważne pliki NIE są ignorowane ---
+!*.sln
+!*.slnx
+!*.cs
+!*.cpp
+!*.h
+!*.asm
+!*.vcxproj
+!*.csproj
+!*.config
+!README.md
+!.gitignore

@@ -1,0 +1,10 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="SaturationAsm/SaturationAsm.vcxproj" Id="5293b54b-e225-463d-a249-a6e4167066f8" />
+  <Project Path="SaturationCpp/SaturationCpp.vcxproj" Id="014d84b8-af86-43c1-b13d-eeb5513f1816" />
+  <Project Path="SaturationModifier/SaturationModifier.csproj" />
+</Solution>
