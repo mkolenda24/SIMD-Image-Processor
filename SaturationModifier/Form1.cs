@@ -8,7 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-// Upewnij siê, ¿e namespace zgadza siê z Twoim projektem!
+
 namespace SaturationModifier
 {
     public partial class Form1 : Form
@@ -28,7 +28,7 @@ namespace SaturationModifier
             float saturationScale
         );
 
-        // 2. Biblioteka ASM (AVX) - NOWOŒÆ
+        // 2. Biblioteka ASM (AVX) - NOWOÅ’Ã†
         [DllImport("SaturationAsm.dll", CallingConvention = CallingConvention.Cdecl)]
         private static extern void ProcessImageAsm(
             IntPtr ptr,
@@ -46,36 +46,31 @@ namespace SaturationModifier
             InitializeComponent();
 
             // ==========================================================
-            // KONFIGURACJA WYGL¥DU (UI)
+            // KONFIGURACJA WYGLÂ¥DU (UI)
             // ==========================================================
 
-            // StretchImage: Obrazek wype³nia 100% ramki. 
-            // Mo¿e byæ lekko sp³aszczony, ale nie ma bia³ych pasków.
+            // StretchImage: Obrazek wypeÂ³nia 100% ramki. 
             picOriginal.SizeMode = PictureBoxSizeMode.StretchImage;
             picResult.SizeMode = PictureBoxSizeMode.StretchImage;
 
-            // Rêczne podpiêcie przycisku (dla pewnoœci)
+            // RÃªczne podpiÃªcie przycisku (dla pewnoÅ“ci)
             btnStart.Click += btnStart_Click;
 
             // Suwak nasycenia
             tbSaturation.Minimum = 0;
             tbSaturation.Maximum = 200;
-            tbSaturation.Value = 100; // 100% = orygina³
+            tbSaturation.Value = 100; // 100% = oryginaÂ³
 
-            // Konfiguracja w¹tków
+            // Konfiguracja wÂ¹tkÃ³w
             numThreads.Minimum = 1;
             numThreads.Maximum = 64;
 
-            // Domyœlnie tyle, ile rdzeni logicznych.
-            // DLA CIEBIE (i5 14600K): Zmieñ rêcznie w programie na 12, 
-            // ¿eby u¿ywaæ tylko szybkich rdzeni P-Cores.
             numThreads.Value = Environment.ProcessorCount;
 
-            rbCpp.Checked = true; // Domyœlnie C++
+            rbCpp.Checked = true; // DomyÅ“lnie C++
             progressBar.Visible = false;
         }
 
-        // Pusta metoda wymagana przez Designer (nie usuwaj)
         private void picResult_Click(object sender, EventArgs e)
         {
         }
@@ -85,16 +80,16 @@ namespace SaturationModifier
         {
             using (OpenFileDialog ofd = new OpenFileDialog())
             {
-                ofd.Filter = "Pliki obrazów|*.jpg;*.jpeg;*.png;*.bmp";
+                ofd.Filter = "Pliki obrazÃ³w|*.jpg;*.jpeg;*.png;*.bmp";
                 if (ofd.ShowDialog() == DialogResult.OK)
                 {
-                    // Kopiujemy do pamiêci, ¿eby nie blokowaæ pliku na dysku
+                    // Kopiujemy do pamiÃªci, Â¿eby nie blokowaÃ¦ pliku na dysku
                     using (var temp = new Bitmap(ofd.FileName))
                     {
                         originalBitmap = new Bitmap(temp);
                     }
                     picOriginal.Image = originalBitmap;
-                    picResult.Image = null; // Czyœcimy stary wynik
+                    picResult.Image = null; 
                 }
             }
         }
@@ -114,7 +109,7 @@ namespace SaturationModifier
             progressBar.Visible = true;
             progressBar.Value = 0;
 
-            // 2. Pobranie parametrów
+            // 2. Pobranie parametrÃ³w
             float saturationScale = tbSaturation.Value / 100.0f;
             int threadCount = (int)numThreads.Value;
             bool useCpp = rbCpp.Checked; // true = C++, false = ASM
@@ -127,7 +122,7 @@ namespace SaturationModifier
 
             try
             {
-                // 4. Uruchomienie obliczeñ w tle
+                // 4. Uruchomienie obliczeÃ± w tle
                 await Task.Run(() =>
                 {
                     ProcessBitmap(resultBitmap, saturationScale, threadCount, useCpp);
@@ -135,7 +130,7 @@ namespace SaturationModifier
 
                 stopwatch.Stop();
 
-                // 5. Wyœwietlenie wyniku
+                // 5. WyÅ“wietlenie wyniku
                 picResult.Image = resultBitmap;
 
                 string libraryName = useCpp ? "C++" : "ASM (AVX)";
@@ -144,12 +139,12 @@ namespace SaturationModifier
             }
             catch (DllNotFoundException dllEx)
             {
-                MessageBox.Show($"Nie znaleziono pliku DLL!\nUpewnij siê, ¿e plik '{dllEx.Message}' znajduje siê w folderze z plikiem .exe.\n\nSzczegó³y: {dllEx.Message}",
+                MessageBox.Show($"Nie znaleziono pliku DLL!\nUpewnij siÃª, Â¿e plik '{dllEx.Message}' znajduje siÃª w folderze z plikiem .exe.\n\nSzczegÃ³Â³y: {dllEx.Message}",
                     "Brak biblioteki", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Wyst¹pi³ b³¹d: " + ex.Message, "B³¹d", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("WystÂ¹piÂ³ bÂ³Â¹d: " + ex.Message, "BÂ³Â¹d", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -160,10 +155,10 @@ namespace SaturationModifier
             }
         }
 
-        // G³ówna funkcja przetwarzaj¹ca (Unsafe)
+        // GÂ³Ã³wna funkcja przetwarzajÂ¹ca (Unsafe)
         private unsafe void ProcessBitmap(Bitmap bmp, float saturation, int threads, bool useCpp)
         {
-            // Zablokowanie bitów w pamiêci
+            // Zablokowanie bitÃ³w w pamiÃªci
             Rectangle rect = new Rectangle(0, 0, bmp.Width, bmp.Height);
             BitmapData bmpData = bmp.LockBits(rect, ImageLockMode.ReadWrite, PixelFormat.Format24bppRgb);
 
@@ -177,25 +172,25 @@ namespace SaturationModifier
                 int rowsPerThread = height / threads;
                 int threadsFinished = 0;
 
-                // Równoleg³a pêtla
+                // RÃ³wnolegÂ³a pÃªtla
                 Parallel.For(0, threads, i =>
                 {
-                    // Wyliczamy wiersze dla w¹tku
+                    // Wyliczamy wiersze dla wÂ¹tku
                     int startRow = i * rowsPerThread;
                     int endRow = (i == threads - 1) ? height : startRow + rowsPerThread;
 
                     if (useCpp)
                     {
-                        // Wywo³anie C++
+                        // WywoÂ³anie C++
                         ProcessImageCpp(ptr, width, stride, startRow, endRow, saturation);
                     }
                     else
                     {
-                        // Wywo³anie ASM
+                        // WywoÂ³anie ASM
                         ProcessImageAsm(ptr, width, stride, startRow, endRow, saturation);
                     }
 
-                    // Aktualizacja paska postêpu
+                    // Aktualizacja paska postÃªpu
                     Interlocked.Increment(ref threadsFinished);
                     this.Invoke((MethodInvoker)delegate
                     {
@@ -207,7 +202,7 @@ namespace SaturationModifier
             }
             finally
             {
-                // Zawsze odblokuj pamiêæ!
+                // Zawsze odblokuj pamiÃªÃ¦!
                 bmp.UnlockBits(bmpData);
             }
         }
